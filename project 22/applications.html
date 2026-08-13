@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Applications</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Applications</h2>
+
+{% for application in applications %}
+
+<div class="job">
+
+    {% if session.get("role") == "employer" %}
+
+        <h3>{{ application["title"] }}</h3>
+
+        <p>
+            Applicant:
+            {{ application["username"] }}
+        </p>
+
+    {% else %}
+
+        <h3>{{ application["title"] }}</h3>
+
+        <p>
+            Company:
+            {{ application["company"] }}
+        </p>
+
+    {% endif %}
+
+    <p>
+        Resume:
+        {{ application["resume"] }}
+    </p>
+
+</div>
+
+{% else %}
+
+<p>No applications found.</p>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>
